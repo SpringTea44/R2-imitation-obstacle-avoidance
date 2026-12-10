@@ -1,0 +1,11 @@
+# Data and outputs (too big for git: dataset is published as a release asset)
+dataset*/
+runs*/
+hopden*/
+logs/
+*.tar.gz
+core
+__pycache__/
+*.pyc
+*.bak*
+.vscode/
