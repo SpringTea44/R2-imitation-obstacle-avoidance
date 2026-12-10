@@ -106,7 +106,7 @@ Inside docker (use a new folder name for each recording session: `dataset_cam3`,
 python3 /root/temp/data_recorder.py --ros-args -p use_camera:=true \
     -p out_dir:=/root/temp/dataset_cam3 -p base_frame:=base_footprint
 ```
-Wait until you see the line `San sang ... Luu vao /root/temp/dataset_cam3` ("Ready ... saving to ...").
+Wait until you see the line `Ready. ... Saving to /root/temp/dataset_cam3`.
 
 ### 4.2 Gamepad buttons
 | Button | Action |
@@ -125,7 +125,8 @@ Each Select start → Select stop = **1 episode** (1 file `ep_....npz`). Episode
 - **Dodge on BOTH sides.** Obstacle on the RIGHT of the track → dodge LEFT. Obstacle on the LEFT → dodge RIGHT. The existing data has very few left dodges (only 1.7%), so **record more left dodges first**.
 - **Hold the dodge until the car's REAR has fully passed the obstacle, then straighten.** Straighten too early and the car learns to clip corners.
 - **Dodge early, about 0.5–0.7 m from the obstacle.** Do not rush up close and then swerve.
-- **Use obstacles TALLER than the lidar scan plane** (boxes, bins taller than ~20 cm). Very low objects (a soda can) are invisible to the lidar; that is a blind spot.
+- **Use obstacles TALLER than the lidar scan plane** (boxes, bins taller than ~20 cm). Very low objects are invisible to the lidar; that is a blind spot.
+  Black glossy objects (a black can) are also nearly invisible to lidar and depth: wrap them in white tape or paper.
 - Also record a few episodes **with no obstacles**, so the car learns to drive a clean lap.
 
 **How much is enough?** At least 20 episodes, 40 or more is better. Currently there are 54 episodes (`dataset_cam` 40 + `dataset_cam2` 14).
