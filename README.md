@@ -37,8 +37,14 @@ outputs speed and steering. Rule-based safety layers run on top of the network: 
 | [docs/](docs/) | | [dataset description](docs/DATASET.md), [training result](docs/RUNS.md), figures |
 
 The dataset (363 MB) and the training checkpoint are too big for git. They are in the
-[**Releases**](https://github.com/SpringTea44/R2-imitation-obstacle-avoidance/releases) page:
-`R2_dataset.tar.gz` and `R2_training_result.tar.gz`.
+[**Releases**](https://github.com/SpringTea44/R2-imitation-obstacle-avoidance/releases/tag/v1.0) page (v1.0):
+
+| File | Size | What | SHA256 |
+|---|---|---|---|
+| [R2_dataset.tar.gz](https://github.com/SpringTea44/R2-imitation-obstacle-avoidance/releases/download/v1.0/R2_dataset.tar.gz) | 363 MB | 54 manual-driving episodes + route ([docs/DATASET.md](docs/DATASET.md)) | `0cf7003d…46d9bd12` |
+| [R2_training_result.tar.gz](https://github.com/SpringTea44/R2-imitation-obstacle-avoidance/releases/download/v1.0/R2_training_result.tar.gz) | 8.7 MB | `network.pt` checkpoint, `network.npz` + `_img.onnx`, `train.log`, figures ([docs/RUNS.md](docs/RUNS.md)) | `3168c1f8…be52ced6` |
+
+Check a download with `sha256sum R2_dataset.tar.gz` (full values in [docs/SHA256SUMS](docs/SHA256SUMS)).
 
 In the commands below:
 - `[laptop]` = a terminal on the laptop, `[pi]` = `ssh pi@192.168.1.11`, `[docker]` = a terminal inside the ROS 2 container on the Pi.
@@ -122,10 +128,10 @@ Detailed beginner version of every step: [TRAINING_GUIDE.md](TRAINING_GUIDE.md).
 ```
 
 ### B2. (Optional) start from our dataset
-Download `R2_dataset.tar.gz` from [Releases](https://github.com/SpringTea44/R2-imitation-obstacle-avoidance/releases), then:
 ```bash
 [laptop] cd laptop
-[laptop] tar xzf ~/Downloads/R2_dataset.tar.gz
+[laptop] wget https://github.com/SpringTea44/R2-imitation-obstacle-avoidance/releases/download/v1.0/R2_dataset.tar.gz
+[laptop] tar xzf R2_dataset.tar.gz
 [laptop] mv R2_dataset/dataset_cam R2_dataset/dataset_cam2 .
 [laptop] mkdir -p dataset_all && ln -s ../dataset_cam/ep_*.npz ../dataset_cam2/ep_*.npz dataset_all/
 ```
